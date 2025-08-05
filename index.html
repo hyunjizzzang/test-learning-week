@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEC Learning Week</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        button {
+            background: #007bff;
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            margin: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Start Screen -->
+        <div id="start-screen">
+            <h1>APEC Learning Week</h1>
+            <p>AI 학습 추천 설문에 오신 것을 환영합니다!</p>
+            <button onclick="startQuiz()">시작하기</button>
+        </div>
+
+        <!-- Question 1 -->
+        <div id="question1" class="hidden">
+            <h2>Q1. AI에 대한 현재 수준은 어느 정도인가요?</h2>
+            <button onclick="selectDifficulty('입문')">🟢 완전 초보</button>
+            <button onclick="selectDifficulty('초급')">🟡 기본 개념 이해</button>
+            <button onclick="selectDifficulty('중급')">🔴 프로젝트 경험 있음</button>
+            <button onclick="selectDifficulty('전문')">⚫ 전문가 수준</button>
+        </div>
+
+        <!-- Question 2 -->
+        <div id="question2" class="hidden">
+            <h2>Q2. 어떤 분야에 AI를 적용하고 싶으신가요?</h2>
+            <button onclick="selectTopic('비즈니스 / 전략')">📊 비즈니스 / 전략</button>
+            <button onclick="selectTopic('교육 / 학습')">📚 교육 / 학습</button>
+            <button onclick="selectTopic('데이터 분석 / 데이터 사이언스')">🔍 데이터 분석</button>
+            <button onclick="selectTopic('기술 개발 / 모델 구축')">🤖 기술 개발</button>
+            <button onclick="selectTopic('보안 / 윤리 / 정책')">🔐 보안 / 윤리 / 정책</button>
+        </div>
+
+        <!-- Question 3 -->
+        <div id="question3" class="hidden">
+            <h2>Q3. 어떤 방식의 학습을 선호하시나요?</h2>
+            <button onclick="selectLearning('실습형')">🎥 실습 위주</button>
+            <button onclick="selectLearning('이론형')">📖 이론 중심</button>
+            <button onclick="selectLearning('프로젝트형')">🛠 프로젝트 기반</button>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result" class="hidden">
+            <h2>추천 과정</h2>
+            <p id="course-name"></p>
+            <button onclick="restartQuiz()">다시 시작하기</button>
+        </div>
+    </div>
+
+    <script>
+        let userDifficulty = '';
+        let userTopic = '';
+
+        const courseMap = {
+            '입문': {
+                '비즈니스 / 전략': 'AI in Business: Strategy & Implementation',
+                '교육 / 학습': 'AI in Education: Personalized Learning Systems',
+                '데이터 분석 / 데이터 사이언스': 'Data Science Foundations with AI Tools',
+                '기술 개발 / 모델 구축': 'AI Fundamentals: From Zero to Hero',
+                '보안 / 윤리 / 정책': 'AI Ethics, Governance, and Policy'
+            },
+            '초급': {
+                '비즈니스 / 전략': 'AI-powered Data Visualization & Analytics',
+                '교육 / 학습': 'AI in Education: Personalized Learning Systems',
+                '데이터 분석 / 데이터 사이언스': 'Machine Learning Essentials for Beginners',
+                '기술 개발 / 모델 구축': 'Machine Learning Essentials for Beginners',
+                '보안 / 윤리 / 정책': 'AI Ethics, Governance, and Policy'
+            },
+            '중급': {
+                '비즈니스 / 전략': 'Generative AI & Prompt Engineering Mastery',
+                '교육 / 학습': 'Natural Language Processing with LLMs',
+                '데이터 분석 / 데이터 사이언스': 'AI-powered Data Visualization & Analytics',
+                '기술 개발 / 모델 구축': 'Deep Learning with Neural Networks',
+                '보안 / 윤리 / 정책': 'AI for Cybersecurity and Threat Detection'
+            },
+            '전문': {
+                '비즈니스 / 전략': 'AI in Business: Strategy & Implementation',
+                '교육 / 학습': 'Natural Language Processing with LLMs',
+                '데이터 분석 / 데이터 사이언스': 'Reinforcement Learning and Intelligent Agents',
+                '기술 개발 / 모델 구축': 'Building AI Applications with OpenAI APIs',
+                '보안 / 윤리 / 정책': 'AI Ethics, Governance, and Policy'
+            }
+        };
+
+        function startQuiz() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('question1').classList.remove('hidden');
+        }
+
+        function selectDifficulty(level) {
+            userDifficulty = level;
+            document.getElementById('question1').classList.add('hidden');
+            document.getElementById('question2').classList.remove('hidden');
+        }
+
+        function selectTopic(topic) {
+            userTopic = topic;
+            document.getElementById('question2').classList.add('hidden');
+            document.getElementById('question3').classList.remove('hidden');
+        }
+
+        function selectLearning(style) {
+            const course = courseMap[userDifficulty][userTopic];
+            document.getElementById('course-name').innerText = course;
+            document.getElementById('question3').classList.add('hidden');
+            document.getElementById('result').classList.remove('hidden');
+        }
+
+        function restartQuiz() {
+            userDifficulty = '';
+            userTopic = '';
+            document.getElementById('result').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
